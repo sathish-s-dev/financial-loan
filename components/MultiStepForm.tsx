@@ -5,6 +5,7 @@ import { Input } from './ui/Input';
 import { Label } from './ui/Label';
 import { SelectField } from './ui/SelectField/SelectField';
 import { DatePicker } from './ui/DatePicker/DatePicker';
+import StepBar from './StepBar';
 
 const steps = [
     { name: 'Personal Information', Icon: User2 },
@@ -13,29 +14,29 @@ const steps = [
     { name: 'Account Security', Icon: ShieldAlert },
 ];
 
-const Stepper: React.FC<{ currentStep: number }> = ({ currentStep }) => (
-    <div className="flex items-center justify-center">
-        {steps.map((step, index) => (
-            <React.Fragment key={step.name}>
-                <div className="flex flex-col items-center text-center w-20 md:w-auto">
-                    <div className={`size-10 rounded-full flex items-center justify-center border-2 transition-all duration-300 ${index < currentStep ? 'bg-brand-navy-blue text-brand-navy-blue border-brand-natext-brand-navy-blue text-white' :
-                        currentStep === index ? 'text-brand-navy-blue' :
-                            'bg-white border-gray-300 text-gray-400'
-                        }`}>
-                        {index < currentStep ? <Check className="size-4" /> : <step.Icon className="size-4" />}
-                    </div>
-                    <p className={`mt-2 text-xs font-semibold ${currentStep === index ? 't-brand-natext-brand-navy-blue' :
-                        index < currentStep ? 'text-slate-700' :
-                            'text-gray-500'
-                        }`}>{step.name}</p>
-                </div>
-                {index < steps.length - 1 && (
-                    <div className={`flex-auto border-t-2 mx-2 md:mx-4 transition-all duration-300 ${currentStep > index ? 'border-brand-natext-brand-navy-blue' : 'border-gray-300'}`}></div>
-                )}
-            </React.Fragment>
-        ))}
-    </div>
-);
+// const Stepper: React.FC<{ currentStep: number }> = ({ currentStep }) => (
+//     <div className="flex items-center justify-center">
+//         {steps.map((step, index) => (
+//             <React.Fragment key={step.name}>
+//                 <div className="flex flex-col items-center text-center w-20 md:w-auto">
+//                     <div className={`size-10 rounded-full flex items-center justify-center border-2 transition-all duration-300 ${index < currentStep ? 'bg-brand-navy-blue text-brand-navy-blue border-brand-natext-brand-navy-blue text-white' :
+//                         currentStep === index ? 'text-brand-navy-blue' :
+//                             'bg-white border-gray-300 text-gray-400'
+//                         }`}>
+//                         {index < currentStep ? <Check className="size-4" /> : <step.Icon className="size-4" />}
+//                     </div>
+//                     <p className={`mt-2 text-xs font-semibold ${currentStep === index ? 't-brand-natext-brand-navy-blue' :
+//                         index < currentStep ? 'text-slate-700' :
+//                             'text-gray-500'
+//                         }`}>{step.name}</p>
+//                 </div>
+//                 {index < steps.length - 1 && (
+//                     <div className={`flex-auto border-t-2 mx-2 md:mx-4 transition-all duration-300 ${currentStep > index ? 'border-brand-natext-brand-navy-blue' : 'border-gray-300'}`}></div>
+//                 )}
+//             </React.Fragment>
+//         ))}
+//     </div>
+// );
 
 const PersonalInformationForm: React.FC = () => (
     <>
@@ -258,8 +259,9 @@ export const MultiStepForm: React.FC = () => {
     }
 
     return (
-        <div className="bg-white rounded-xl shadow-lg p-6 md:p-10 sticky top-6">
-            <Stepper currentStep={currentStep} />
+        <div className="bg-white rounded-xl max-w-2xl mx-auto shadow-lg p-6 md:p-10 sticky top-6">
+            {/* <Steps steps={steps} /> */}
+            {/* <StepBar steps={steps} current={current} completed={completed} sx={{ mb: 4 }} /> */}
             <div className="mt-10">
                 {renderStep()}
             </div>

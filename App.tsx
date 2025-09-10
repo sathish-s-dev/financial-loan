@@ -29,7 +29,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 font-sans text-slate-800">
+    <div className="min-h-scree bg-white nfont-sans text-slate-800">
       <FloatingNav onNavigate={handleNavigate} />
       {renderView()}
     </div>

@@ -10,7 +10,12 @@ import { ArrowLeft } from 'lucide-react';
 
 export const SignUpPage: React.FC = () => {
   return (
-    <div className="container mx-auto px-4 py-8 md:py-16">
+    <>
+     <div className="flex h-64 bg-black relative p-4 md:p-8">
+      <img src="/banner.png" className="w-full h-full object-cover absolute inset-0 z-[1] pointer-events-none" />
+      <img src="/aplyka.png" className="h-48 relative z-[2]" />
+     </div>
+    <div className="container bg-white mx-auto px-4 py-8 md:py-16">
       <Header />
       <Stats />
       
@@ -31,5 +36,6 @@ export const SignUpPage: React.FC = () => {
         </aside>
       </main>
     </div>
+    </>
   );
 };

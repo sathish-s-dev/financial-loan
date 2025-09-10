@@ -8,3 +8,7 @@
   --color-brand-white: #FFFFFF;
   --color-brand-navy-blue: #2E385C;
 }
+
+body{
+  @apply bg-white;
+}
